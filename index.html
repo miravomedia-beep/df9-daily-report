@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DF9 Daily Work Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#15191d);--card:light-dark(#ffffff,#1d2329);--ink:light-dark(#1d2024,#ecebe7);--mute:light-dark(#646a70,#9aa2a9);--line:light-dark(#dcd7cd,#2e363e);--band:#23303b;--clay:#e2663f;--clay-d:light-dark(#c24f2b,#f08a66);--stone:light-dark(#e6e1d6,#262d34);--ok:light-dark(#2f7a55,#6fcf9b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+input,select,textarea,button{font:inherit;color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--band);color:#f2efe8;padding:28px 0 30px}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px/1 Manrope,sans-serif;color:#c9c2b4}
+.brand b{background:var(--clay);color:#fff;padding:5px 7px;border-radius:4px;font-weight:800}
+header h1{font-size:clamp(28px,5vw,40px);margin:14px 0 6px;color:#fff}
+header p{margin:0;color:#c9c2b4;max-width:60ch}
+main{padding:24px 0 64px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px);margin-bottom:16px}
+.sec h2{font-size:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2 small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.help{margin:4px 0 16px;color:var(--mute);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+label span{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:44px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offset:1px;border-color:var(--clay)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px 16px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#nums{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));align-items:end}
+#nums input{text-align:right;font-variant-numeric:tabular-nums}
+.live{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.live b{color:var(--ink);font-variant-numeric:tabular-nums}
+.row{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:var(--bg);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 12px;position:relative}
+.row .full{grid-column:1/-1}.row .first{padding-right:34px}
+.row input,.row select,.row textarea{background:var(--card)}
+.rm{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mute);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:20px;line-height:1}
+.rm:hover{background:var(--stone);color:var(--ink)}
+.add{border:1px dashed var(--clay-d);background:none;color:var(--clay-d);font-weight:600;border-radius:9px;padding:10px 16px;min-height:44px;cursor:pointer}
+.add:hover{background:var(--stone)}
+.yn{display:flex;gap:8px;margin:2px 0 14px}
+.yn button{border:1px solid var(--line);background:var(--bg);padding:9px 18px;border-radius:999px;min-height:44px;cursor:pointer;font-weight:600}
+.yn button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.stack3{display:grid;gap:14px}
+.submitbar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:22px 0 14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.primary{background:var(--clay);color:#fff;border:0;border-radius:10px;padding:14px 26px;font:700 16px Manrope,sans-serif;min-height:48px;cursor:pointer}
+.primary:disabled{opacity:.55;cursor:default}
+#status{font-size:14px;color:var(--mute)}#status.ok{color:var(--ok);font-weight:600}#status.err{color:var(--clay-d);font-weight:600}
+.note{font-size:14px;background:var(--stone);border-radius:10px;padding:12px 14px;margin-bottom:16px}.note:empty{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><b>DF9</b> Architecture &amp; Interiors</div>
+    <h1>Daily work report</h1>
+    <p>Shivani's end-of-day update on everything she handled today: leads, calls, follow-ups, meetings, site visits and other tasks. Fill it in before you log off.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note" id="formNote"></div>
+  <form id="f" novalidate>
+    <div class="sec">
+      <div class="grid two">
+        <div><label for="date">Report date</label><input type="date" id="date" required></div>
+        <div><label for="who">Filled by</label><input id="who" value="Shivani" autocomplete="name"></div>
+        <div><label for="key">Team code <span>(remembered on this device)</span></label><input id="key" type="password" autocomplete="current-password"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Leads &amp; calls <small>numbers for today</small></h2>
+      <p class="help">Leave a box empty if it didn't happen today.</p>
+      <div class="grid" id="nums"></div>
+      <div class="live" id="live"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Key leads today <small>optional</small></h2>
+      <p class="help">Anyone who moved stage, or needs Dennis to know about them.</p>
+      <div id="list-leads"></div>
+      <button type="button" class="add" data-add="leads">+ Add a lead</button>
+    </div>
+
+    <div class="sec">
+      <h2>Meetings</h2>
+      <p class="help">Did you take any meetings today (in office, online or at the client's place)?</p>
+      <div class="yn" data-yn="meetings"><button type="button" data-v="1" aria-pressed="false">Yes</button><button type="button" data-v="0" aria-pressed="true">No</button></div>
+      <div data-box="meetings" hidden><div id="list-meetings"></div><button type="button" class="add" data-add="meetings">+ Add another meeting</button></div>
+    </div>
+
+    <div class="sec">
+      <h2>Site visits</h2>
+      <p class="help">Did you go to any site today?</p>
+      <div class="yn" data-yn="visits"><button type="button" data-v="1" aria-pressed="false">Yes</button><button type="button" data-v="0" aria-pressed="true">No</button></div>
+      <div data-box="visits" hidden><div id="list-visits"></div><button type="button" class="add" data-add="visits">+ Add another site visit</button></div>
+    </div>
+
+    <div class="sec stack3">
+      <h2>Wrap-up</h2>
+      <div><label for="tasks">What else did you work on today? <span>(one per line)</span></label><textarea id="tasks" placeholder="e.g. Sent revised 3BHK quote, updated the lead sheet, coordinated with site team on handover"></textarea></div>
+      <div><label for="blockers">Anything stuck, or help needed? <span>(optional)</span></label><textarea id="blockers" style="min-height:70px"></textarea></div>
+      <div><label for="tomorrow">Plan for tomorrow</label><textarea id="tomorrow" style="min-height:70px"></textarea></div>
+    </div>
+
+    <div class="submitbar"><button class="primary" id="submit" type="submit">Submit today's report</button><span id="status" role="status"></span></div>
+  </form>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtDate=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
+const fmtTime=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const API=(window.DF9_CONFIG||{}).apiUrl||'';
+
+const NUMS=[
+ ['genAds','New leads from ads'],['genOther','Other new leads','referral, walk-in'],
+ ['called','Leads called'],['answered','Calls answered'],
+ ['texted','Leads messaged','WhatsApp / SMS'],['followups','Follow-ups done'],
+ ['warm','Moved to warm'],['hot','Moved to hot'],
+ ['clients','Converted to paying client'],['lost','Not interested / dropped'],
+ ['quotes','Quotes / proposals sent'],['dealValue','Value closed today','₹']
+];
+const LISTS={
+ leads:{blank:{name:'',phone:'',stage:'New',via:'Call',next:''},fields:[
+  ['name','Lead name','text','first'],['phone','Phone','tel'],['stage','Stage now',['New','Warm','Hot','Paying client','Not interested']],['via','Contacted by',['Call','WhatsApp','Call + WhatsApp','Email','Met in person']],['next','Notes / next step','text','full']]},
+ meetings:{blank:{who:'',mode:'In office',topic:'',outcome:''},fields:[
+  ['who','Met with','text','first'],['mode','Where',['In office','Online','At client\'s place','Phone call']],['topic','What was the meeting about?','area','full'],['outcome','Outcome / next step','text','full']]},
+ visits:{blank:{who:'',place:'',purpose:'Measurement',outcome:''},fields:[
+  ['who','Client','text','first'],['place','Site location','text'],['purpose','Purpose',['Measurement','Design consultation','Progress check','Material / vendor visit','Handover','Other']],['outcome','What happened / next step','text','full']]}
+};
+const st={leads:[],meetings:[],visits:[],yn:{meetings:false,visits:false}};
+
+$('#nums').innerHTML=NUMS.map(([k,l,h])=>`<div><label for="n_${k}">${l}${h?` <span>(${h})</span>`:''}</label><input id="n_${k}" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>`).join('');
+
+function renderList(name){
+  const L=LISTS[name];
+  $('#list-'+name).innerHTML=st[name].map((r,i)=>`<div class="row">${L.fields.map(([f,label,type,cls])=>{
+    const id=`${name}_${i}_${f}`,a=`id="${id}" data-l="${name}" data-i="${i}" data-f="${f}"`;
+    const ctl=Array.isArray(type)?`<select ${a}>${type.map(o=>`<option${o===r[f]?' selected':''}>${esc(o)}</option>`).join('')}</select>`
+      :type==='area'?`<textarea ${a} style="min-height:70px">${esc(r[f])}</textarea>`
+      :`<input ${a} type="${type}" value="${esc(r[f])}">`;
+    return `<div class="${cls||''}"><label for="${id}">${label}</label>${ctl}</div>`}).join('')}<button type="button" class="rm" data-rm="${name}" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+}
+function setYN(name,on){
+  st.yn[name]=on;
+  document.querySelectorAll(`[data-yn="${name}"] button`).forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===on)));
+  $(`[data-box="${name}"]`).hidden=!on;
+  if(on&&!st[name].length){st[name].push({...LISTS[name].blank});renderList(name)}
+}
+function liveSummary(){
+  const n=k=>Number($('#n_'+k).value)||0;
+  const called=n('called');
+  $('#live').innerHTML=`<span>New leads today <b>${n('genAds')+n('genOther')}</b></span><span>Pick-up rate <b>${called?Math.round(n('answered')/called*100)+'%':'–'}</b></span><span>Warm → hot → client <b>${n('warm')} → ${n('hot')} → ${n('clients')}</b></span>`;
+}
+function collect(){
+  const n={};NUMS.forEach(([k])=>n[k]=Math.max(0,Math.round(Number($('#n_'+k).value)||0)));
+  const clean=name=>(name!=='leads'&&!st.yn[name])?[]:st[name].filter(r=>Object.entries(r).some(([k,v])=>v&&v!==LISTS[name].blank[k]));
+  return {date:$('#date').value,who:$('#who').value.trim()||'Shivani',n,leads:clean('leads'),meetings:clean('meetings'),visits:clean('visits'),
+    tasks:$('#tasks').value.trim(),blockers:$('#blockers').value.trim(),tomorrow:$('#tomorrow').value.trim()};
+}
+function fill(r){
+  r=r||{};
+  $('#who').value=r.who||'Shivani';
+  NUMS.forEach(([k])=>{const v=r.n?.[k];$('#n_'+k).value=v?v:''});
+  ['leads','meetings','visits'].forEach(k=>{st[k]=(r[k]||[]).map(x=>({...LISTS[k].blank,...x}));renderList(k)});
+  setYN('meetings',(r.meetings||[]).length>0);setYN('visits',(r.visits||[]).length>0);
+  $('#tasks').value=r.tasks||'';$('#blockers').value=r.blockers||'';$('#tomorrow').value=r.tomorrow||'';
+  liveSummary();
+}
+const draftKey=()=>'df9-draft-'+$('#date').value;
+const sentKey=()=>'df9-sent-'+$('#date').value;
+let draftT;
+function saveDraft(){clearTimeout(draftT);draftT=setTimeout(()=>store.set(draftKey(),JSON.stringify(collect())),400)}
+function loadDate(){
+  let d=null;try{d=JSON.parse(store.get(draftKey())||'null')}catch(e){}
+  if(!d){try{d=JSON.parse(store.get(sentKey())||'null')}catch(e){}}
+  fill(d);
+  const sent=store.get(sentKey());
+  $('#submit').textContent=sent?'Update this report':($('#date').value===today()?'Submit today\'s report':'Submit report');
+  $('#formNote').textContent=sent?`You already sent the report for ${fmtDate($('#date').value)} from this device. Sending again replaces it in Notion.`:'';
+  $('#status').textContent='';$('#status').className='';
+}
+
+const form=$('#f');
+form.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.l)st[t.dataset.l][+t.dataset.i][t.dataset.f]=t.value;
+  if(t.id==='date'||t.id==='key')return;
+  liveSummary();saveDraft();
+});
+form.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.l){st[t.dataset.l][+t.dataset.i][t.dataset.f]=t.value;saveDraft()}
+  if(t.id==='date')loadDate();
+  if(t.id==='key')store.set('df9-key',t.value.trim());
+});
+form.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),rm=e.target.closest('[data-rm]'),yn=e.target.closest('[data-yn] button');
+  if(a){const k=a.dataset.add;st[k].push({...LISTS[k].blank});renderList(k);const rows=$('#list-'+k).querySelectorAll('.row');rows[rows.length-1].querySelector('input,select').focus();saveDraft()}
+  if(rm){const k=rm.dataset.rm;st[k].splice(+rm.dataset.i,1);renderList(k);if(k!=='leads'&&!st[k].length)setYN(k,false);saveDraft()}
+  if(yn){setYN(yn.parentElement.dataset.yn,yn.dataset.v==='1');saveDraft()}
+});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const s=$('#status'),btn=$('#submit'),r=collect(),key=$('#key').value.trim();
+  const fail=m=>{s.textContent=m;s.className='err'};
+  if(!r.date)return fail('Pick the report date first.');
+  if(!key){$('#key').focus();return fail('Enter the team code Dennis gave you.')}
+  if(!API||API.startsWith('PASTE_'))return fail('The form isn\'t connected yet. Ask Dennis to set the address in config.js.');
+  store.set('df9-key',key);
+  btn.disabled=true;s.textContent='Sending to Notion…';s.className='';
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','X-Form-Key':key},body:JSON.stringify(r)});
+    const out=await res.json().catch(()=>({}));
+    if(res.status===401)return fail('That team code is wrong. Check it with Dennis.');
+    if(!res.ok)return fail('Couldn\'t save: '+(out.error||('error '+res.status))+'. Your answers are kept here; try again.');
+    store.del(draftKey());store.set(sentKey(),JSON.stringify(r));
+    btn.textContent='Update this report';
+    s.textContent=`Sent at ${fmtTime(new Date())}. Dennis can see it in Notion now.`;s.className='ok';
+    $('#formNote').textContent=`Report for ${fmtDate(r.date)} sent. If you change anything, press Update and it replaces the earlier one.`;
+  }catch(err){fail('No connection. Your answers are kept on this device; try again in a minute.')}
+  finally{btn.disabled=false}
+});
+
+$('#date').value=today();$('#date').max=today();
+$('#key').value=store.get('df9-key')||'';
+loadDate();
+}
+</script>
+</body>
+</html>
