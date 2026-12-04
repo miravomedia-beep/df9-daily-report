@@ -1,0 +1,9 @@
+name = "df9-daily-report"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# The "Daily Work Reports DF9" database in Notion (DF9 page)
+NOTION_DATABASE_ID = "42c5b8198b938181b98def320d0fb5ee"
+# Your GitHub Pages address, e.g. https://yourname.github.io  (comma-separate several; "*" allows any)
+ALLOWED_ORIGIN = "https://miravomedia-beep.github.io"
