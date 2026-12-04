@@ -89,5 +89,3 @@ Adding a new number to track takes three edits:
 1. Add `['key','Label']` to `NUMS` in `index.html`.
 2. Add `key: 'Notion column name'` to `NUM_FIELDS` in `notion.js` (and regenerate `worker-single-file.js` if you use the dashboard option).
 3. Add a Number column with exactly that name to the Notion database.
-# df9-daily-report
-DF9 daily work report form: Shivani's end-of-day update, saved to Notion
